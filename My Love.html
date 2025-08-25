@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Anniversary 2 Years 💖</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff5f8;
+  --primary:#ff4d6d;
+  --primary-600:#ff2b57;
+  --text:#2b2b2b;
+  --muted:#7a7a7a;
+  --card:#ffffffcc;
+  --glass: rgba(255,255,255,0.7);
+  --accent:#ffc9da;
+  --shadow: 0 20px 40px rgba(16,24,40,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Prompt", Arial;
+  color:var(--text); background:linear-gradient(180deg,#fff0f6, #ffeef1, var(--bg));
+  overflow:hidden; position:relative; -webkit-font-smoothing:antialiased;
+}
+
+/* gate */
+.gate{
+  position:fixed; inset:0; display:grid; place-items:center; gap:20px;
+  background:radial-gradient(1200px 700px at 50% -10%, #ffdce6 0%, transparent 60%), var(--bg);
+  z-index:20; text-align:center; padding:28px;
+}
+.card{
+  width:min(560px,92vw); border-radius:20px; padding:28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 40px rgba(255,77,109,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+  transform-origin:center;
+  animation: pop .6s cubic-bezier(.2,.9,.2,1);
+}
+@keyframes pop{from{transform:translateY(6px) scale(.98); opacity:0} to{transform:none; opacity:1}}
+.title{font-size:1.5rem; margin:0 0 6px; font-weight:700; color:#e03154}
+.subtitle{color:var(--muted); margin:0 0 16px}
+.btn{
+  appearance:none; border:0; padding:12px 18px; border-radius:12px; cursor:pointer;
+  background:linear-gradient(180deg,var(--primary),var(--primary-600)); color:white; font-weight:700; font-size:1rem;
+  box-shadow:0 10px 30px rgba(255,77,109,.18);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn:active{ transform: translateY(1px) }
+.hint{font-size:.92rem; color:var(--muted); margin-top:10px}
+
+/* layout */
+.wrap{ position:fixed; inset:0; display:flex; flex-direction:column; }
+header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 16px; position:relative; z-index:6;
+}
+.pill{
+  background:var(--glass); backdrop-filter: blur(6px);
+  padding:8px 12px; border-radius:999px; display:flex; align-items:center; gap:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+.controls{ display:flex; align-items:center; gap:10px; }
+
+/* music control */
+.musicControl{
+  display:flex; align-items:center; gap:8px;
+  background:transparent; padding:6px 8px; border-radius:999px;
+}
+.toggle{
+  cursor:pointer; border:0; background:transparent; font-weight:600; padding:6px 10px; border-radius:8px;
+}
+.iconBtn{
+  display:inline-grid; place-items:center; width:36px; height:36px;
+  border-radius:8px; background:rgba(255,255,255,0.9); border:1px solid rgba(0,0,0,0.04);
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+.iconBtn:active{ transform:translateY(1px) }
+.volumeWrap{ display:flex; align-items:center; gap:8px; padding-right:6px; }
+.volume{
+  -webkit-appearance:none; width:120px; height:6px; border-radius:6px;
+  background:linear-gradient(90deg,#ffd7e1, #ff9cba);
+  outline:none;
+}
+.volume::-webkit-slider-thumb{ -webkit-appearance:none; width:14px;height:14px;border-radius:50%; background:#fff;border:2px solid var(--primary); box-shadow:0 2px 6px rgba(0,0,0,.12); margin-top:-4px; cursor:pointer}
+.volume::-moz-range-thumb{ width:14px;height:14px;border-radius:50%; background:#fff;border:2px solid var(--primary); cursor:pointer}
+
+/* main paper */
+.main{ flex:1; display:grid; place-items:center; padding:20px; position:relative; z-index:1; }
+.paper {
+  width:min(920px, 94vw);
+  background:linear-gradient(180deg,#fff,#fff7fb);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.paper h1{ font-size: clamp(1.6rem, 3.2vw, 2rem); margin:0 0 12px; color:#e03154; letter-spacing:.2px }
+.type{ font-size: clamp(1.02rem, 2.2vw, 1.12rem); line-height:1.75; min-height:7.5rem; white-space:pre-wrap; color:#3b3b3b; }
+.cursor{ display:inline-block; width:2px; height:1.2em; background:#e03154; vertical-align:middle; animation:blink 1s step-end infinite }
+@keyframes blink{ 50%{opacity:0} }
+
+/* gallery */
+.gallery{ margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+.gallery img{
+  width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; cursor:pointer;
+  transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+.gallery img:hover{ transform: translateY(-6px) scale(1.03) rotate(-1deg); box-shadow:0 18px 40px rgba(0,0,0,.16) }
+@media (max-width:540px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .paper{ padding:18px } .gallery{grid-template-columns:repeat(2,1fr)} }
+
+/* modal */
+.modal{ position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.55); z-index:5 }
+.modal.open{ display:grid }
+.modal img{ max-width:92vw; max-height:84vh; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.4) }
+.close{ position:fixed; top:14px; right:14px; border:0; background:#fff; border-radius:999px; padding:10px 12px; cursor:pointer }
+
+/* hearts + particles */
+canvas#hearts, canvas#particles{ position:fixed; inset:0; z-index:0; pointer-events:none; display:block; }
+footer{ z-index:2; text-align:center; padding:10px; color:var(--muted); font-size:.92rem }
+
+/* pin overlay */
+.pinOverlay{ position:fixed; inset:0; display:none; place-items:center; background:rgba(255,255,255,.95); z-index:50 }
+.pinBox{ background:#fff; padding:22px; border-radius:16px; width:340px; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.12) }
+.pinBox input{ width:100%; padding:12px; border-radius:10px; border:1px solid #e6e6e6; font-size:1rem; text-align:center; margin-bottom:12px }
+
+/* sparkle */
+.sparkle{ position:absolute; width:6px; height:6px; background:gold; border-radius:50%; pointer-events:none; opacity:1; animation: sparkleAnim 500ms ease-out forwards; }
+@keyframes sparkleAnim{ 0%{transform:scale(0); opacity:1;} 100%{transform:translateY(-18px) scale(1); opacity:0;} }
+
+/* dark mode */
+body.dark{
+  --bg:#0f1724;
+  --primary:#ff5a87;
+  --primary-600:#ff3770;
+  --text:#e6eef8;
+  --muted:#98a0b3;
+  --card:rgba(10,14,20,0.6);
+  background: linear-gradient(180deg,#071226, #081833);
+}
+body.dark .card{ background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)) ; box-shadow:none; }
+body.dark .paper{ background: linear-gradient(180deg,#071026,#08132b); box-shadow: 0 20px 60px rgba(2,6,23,0.6); color:var(--text) }
+body.dark .modal{ background: rgba(0,0,0,0.75) }
+body.dark .iconBtn{ background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04) }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="card">
+    <h2 class="title">มีไรอยากบอกแฟน… 💌</h2>
+    <p class="subtitle">ลองกดดู (เปิดเสียงได้ด้วยนะ)</p>
+    <button class="btn" id="startBtn">เปิดเซอร์ไพรส์</button>
+    <div class="hint">ฮักเด้อผุสาวววว ✨</div>
+  </div>
+</div>
+
+<div class="pinOverlay" id="pinOverlay">
+  <div class="pinBox">
+    <h2>ใส่รหัส PIN 🔒</h2>
+    <p style="margin:0 0 12px;color:var(--muted);">(Hint: วันที่ครบรอบของเรา)</p>
+    <input type="password" id="pinInput" maxlength="6" placeholder="******" />
+    <button class="btn" id="pinSubmit">ยืนยัน</button>
+    <p id="pinError" style="color:red;display:none;margin-top:8px;">รหัสไม่ถูกต้อง ❌</p>
+  </div>
+</div>
+
+<div class="wrap" aria-hidden="true" id="content" style="opacity:0; pointer-events:none">
+  <header>
+    <div class="pill">Happy Anniversary 2 Years 💖</div>
+    <div class="pill controls" role="region" aria-label="controls">
+      <div class="musicControl" aria-hidden="false">
+        <button class="iconBtn" id="musicIcon" title="Play / Pause" aria-label="Play or pause">
+          🔊
+        </button>
+        <button class="toggle" id="musicBtn" aria-pressed="false">เปิดเพลง</button>
+
+        <div class="volumeWrap" title="ปรับระดับเสียง" aria-hidden="false">
+          <input id="volumeControl" class="volume" type="range" min="0" max="1" step="0.01" value="1" />
+        </div>
+      </div>
+
+      <div style="width:10px"></div>
+      <button class="toggle" id="themeBtn" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="paper">
+      <h1>To you mygirl ❤</h1>
+      <p class="type" id="typeArea"><span class="cursor">&nbsp;</span></p>
+
+      <div class="gallery" id="gallery">
+        <img src="25867865-2C68-48A6-9302-B2B20A24A5C9.jpg" alt="รูปคู่ 1">
+        <img src="D42018E0-A727-479A-9A16-AEF01A96B2BB.jpeg" alt="รูปคู่ 2">
+        <img src="IMG_5545.JPG" alt="รูปคู่ 3">
+        <img src="IMG_6366.jpg" alt="รูปคู่ 4">
+        <img src="IMG_9905.JPG" alt="รูปคู่ 5">
+        <img src="IMG_9909.JPG" alt="รูปคู่ 6">
+        <img src="IMG_8371.JPG" alt="รูปคู่ 7">
+        <img src="IMG_8372.JPG" alt="รูปคู่ 8">
+        <img src="IMG_8374.JPG" alt="รูปคู่ 9">
+        <img src="IMG_8376.JPG" alt="รูปคู่ 10">
+        <img src="IMG_8375.JPG" alt="รูปคู่ 11">
+        <img src="IMG_8383.JPG" alt="รูปคู่ 12">
+      </div>
+    </div>
+  </main>
+
+  <footer>เค้าตั้งใจทำให้แฟนม๊ากกกกก 💘</footer>
+</div>
+
+<canvas id="hearts"></canvas>
+<canvas id="particles"></canvas>
+
+<!-- audio -->
+<audio id="bgm" loop preload="auto" src="You.mp3"></audio>
+<audio id="typeSound" preload="auto" src="type-sound.mp3"></audio>
+
+<!-- gallery modal -->
+<div class="modal" id="modal"><div class="content"><img alt="full"/></div><button class="close">ปิด</button></div>
+
+<script>
+/* =========================
+   ข้อความ + Typewriter + Sparkles
+   ========================= */
+const messages = [
+  "สุขสันต์วันครบรอบนะตัวเล็ก",
+  "ผ่านอะไรด้วยกันมาตั้งเยอะเลยเนอะ มีทั้งเรื่องที่ดีบ้างไม่ดีบ้าง",
+  "แต่ว่าเราก็ยังอยู่ด้วยกันมาจนถึงวันนี้ เรานี่โคตรเก่งเลยย",
+  "ตั้งแต่วันแรกๆที่รักเองยังไงวันนี้ก็ยังรักแบบนั้นทุกวัน รักมากกว่าเดิมด้วยแหละ55555",
+  "ขอโทษที่ชอบทำให้ไม่สบายใจอยู่บ่อยๆนะ แต่ว่านี่เองก็พยายามที่จะดีขึ้นทุกๆวันจะได้อยู่กับเองไปนานๆ",
+  "อยากไปเที่ยวกับเองเย๊อๆๆ อยากพาไปกินของอร่อยบ่อยๆ",
+  "ยังไงเองก็ยังเป็นคนที่อยากอยู่ด้วยตลอดนะ คิดถึงทุกวันเล๊ยยย",
+  "ขอบคุณที่อยู่ข้างๆ เค้าทุกๆวันนะ",
+  "ต่อจากนี้ ไม่ว่าจะดีหรือจะแย่แค่ไหนเค้าจะอยู่กับเองจะจับมือเองไปนานๆ เลย ",
+  "โคตรรักเองเลยอ่ะ รักม๊ากกกกกกก ",
+  "พูมรักฝนนะ💕"
+];
+
+const typeEl = document.getElementById('typeArea');
+const typeSound = document.getElementById('typeSound');
+let mIdx = 0, cIdx = 0;
+
+function spawnSparkle(x,y){
+  const s = document.createElement('div'); s.className='sparkle';
+  s.style.left=(x + (Math.random()*12-6))+'px';
+  s.style.top=(y + (Math.random()*8-4))+'px';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),600);
+}
+
+function typeNext(){
+  if(mIdx >= messages.length){ typeEl.querySelector('.cursor')?.remove(); return; }
+  const text = messages[mIdx];
+  if(cIdx <= text.length){
+    typeEl.innerHTML = text.slice(0,cIdx) + '<span class="cursor">&nbsp;</span>';
+    // เล่นเสียงพิมพ์ (ถ้าโหลดได้)
+    try {
+      typeSound.currentTime = 0;
+      typeSound.play().catch(()=>{/* ignore autoplay block */});
+    } catch(e){}
+    // sparkle ตรงตำแหน่งข้อความ (ประมาณ)
+    const rect = typeEl.getBoundingClientRect();
+    spawnSparkle(rect.left + Math.min(cIdx*7, rect.width-10), rect.top + rect.height/2);
+    cIdx++;
+    setTimeout(typeNext, 52);
+  } else {
+    setTimeout(()=>{ typeEl.innerHTML += "\n"; mIdx++; cIdx = 0; typeNext(); }, 900);
+  }
+}
+
+/* =========================
+   PIN + Confetti + Open flow
+   ========================= */
+const gate = document.getElementById('gate'), content = document.getElementById('content');
+const startBtn = document.getElementById('startBtn');
+const musicBtn = document.getElementById('musicBtn'), musicIcon = document.getElementById('musicIcon');
+const themeBtn = document.getElementById('themeBtn');
+const pinOverlay = document.getElementById('pinOverlay'), pinInput = document.getElementById('pinInput');
+const pinSubmit = document.getElementById('pinSubmit'), pinError = document.getElementById('pinError');
+const correctPIN = "270866";
+
+const sweetWords=["รักนะเองง 💖","คิดถึงอ่ะ 🥰","อยู่ข้างเองเสมอนะ 💞","เลิฟม๊ากๆงับ 💌","ขอบคุณที่เป็นทุกอย่างให้พูมนะ"];
+startBtn.addEventListener('mouseenter',()=>{ startBtn.textContent = sweetWords[Math.floor(Math.random()*sweetWords.length)]; });
+startBtn.addEventListener('mouseleave',()=>{ startBtn.textContent = 'เปิดเซอร์ไพรส์'; });
+startBtn.addEventListener('click',()=>{ gate.style.display='none'; pinOverlay.style.display='grid'; });
+
+function launchConfetti(){
+  const shapes=["💖","💗","💕"];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div');
+      p.style.position='fixed'; p.style.left=(10 + Math.random()*80)+'vw';
+      p.style.top='-10px'; p.style.fontSize=(Math.random()*22+12)+'px';
+      p.style.zIndex=60; p.style.pointerEvents='none';
+      p.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+      document.body.appendChild(p);
+      let y=0, rot = (Math.random()-0.5)*40;
+      const fall=setInterval(()=>{
+        y += 5 + Math.random()*4;
+        p.style.transform = `translateY(${y}px) rotate(${rot}deg)`;
+        if(y > window.innerHeight + 40){ clearInterval(fall); p.remove(); }
+      },16);
+    }, i*12);
+  }
+}
+
+function checkPIN(){
+  if(pinInput.value === correctPIN){
+    pinOverlay.style.display='none';
+    content.style.opacity = 1; content.style.pointerEvents = 'auto';
+    launchConfetti(); typeNext();
+    // play music (user already interacted)
+    try { bgm.play().catch(()=>{}); } catch(e){}
+    updateMusicButton(true);
+  } else {
+    pinError.style.display='block'; pinInput.value = "";
+    setTimeout(()=> pinError.style.display='none', 2500);
+  }
+}
+pinSubmit.addEventListener('click', checkPIN);
+pinInput.addEventListener('keypress', e => { if(e.key === 'Enter') checkPIN(); });
+
+musicBtn.addEventListener('click', async ()=>{
+  if(bgm.paused){ await bgm.play(); updateMusicButton(true); }
+  else{ bgm.pause(); updateMusicButton(false); }
+});
+musicIcon.addEventListener('click', async ()=>{
+  // same as pressing musicBtn
+  if(bgm.paused){ await bgm.play(); updateMusicButton(true); }
+  else{ bgm.pause(); updateMusicButton(false); }
+});
+
+function updateMusicButton(isPlaying){
+  if(isPlaying){
+    musicBtn.textContent = 'ปิดเพลง';
+    musicIcon.textContent = '🔈';
+    musicBtn.setAttribute('aria-pressed','true');
+  } else {
+    musicBtn.textContent = 'เปิดเพลง';
+    musicIcon.textContent = '🔊';
+    musicBtn.setAttribute('aria-pressed','false');
+  }
+}
+
+/* =========================
+   Gallery modal
+   ========================= */
+const gallery = document.getElementById('gallery');
+const modal = document.getElementById('modal');
+const modalImg = modal.querySelector('img');
+modal.querySelector('.close').onclick = ()=> modal.classList.remove('open');
+modal.onclick = (e) => { if(e.target === modal) modal.classList.remove('open'); };
+gallery.addEventListener('click', e => {
+  if(e.target && e.target.tagName === 'IMG'){ modalImg.src = e.target.src; modal.classList.add('open'); }
+});
+
+/* =========================
+   Hearts (original) + Particles (new)
+   ========================= */
+const cvs = document.getElementById('hearts');
+const ctx = cvs.getContext('2d', { alpha:true });
+let W = innerWidth, H = innerHeight;
+cvs.width = W; cvs.height = H;
+addEventListener('resize', ()=>{ W = innerWidth; H = innerHeight; cvs.width = W; cvs.height = H; });
+
+const hearts = [];
+function spawnHeart(){
+  const size = Math.random()*16+8;
+  hearts.push({
+    x: Math.random()*W,
+    y: H + size,
+    vy: - (1 + Math.random()*1.5),
+    vx: (Math.random()-.5)*0.6,
+    a: Math.random()*Math.PI*2,
+    va: (Math.random()-.5)*0.08,
+    s: size,
+    o: .25 + Math.random()*0.55,
+    hue: 340 + Math.random()*20
+  });
+}
+setInterval(spawnHeart, 130);
+
+function drawHeart(x,y,s,rot){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rot);
+  ctx.scale(s/16, s/16);
+  ctx.beginPath();
+  ctx.moveTo(0,6);
+  ctx.bezierCurveTo(0,-2, -10,-2, -10,6);
+  ctx.bezierCurveTo(-10,12, -2,16, 0,20);
+  ctx.bezierCurveTo(2,16, 10,12, 10,6);
+  ctx.bezierCurveTo(10,-2, 0,-2, 0,6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=hearts.length-1;i>=0;i--){
+    const h = hearts[i];
+    h.y += h.vy; h.x += h.vx;
+    h.a += h.va;
+    ctx.globalAlpha = h.o;
+    ctx.fillStyle = `hsl(${h.hue} 90% 60%)`;
+    drawHeart(h.x, h.y, h.s, h.a);
+    if(h.y < -30) hearts.splice(i,1);
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* particles - soft floating dots */
+const pC = document.getElementById('particles');
+const pCtx = pC.getContext('2d', { alpha:true });
+let PW = innerWidth, PH = innerHeight;
+pC.width = PW; pC.height = PH;
+addEventListener('resize', ()=>{ PW = innerWidth; PH = innerHeight; pC.width = PW; pC.height = PH; });
+
+const particles = [];
+for(let i=0;i<40;i++){
+  particles.push({ x: Math.random()*PW, y: Math.random()*PH, r: Math.random()*2+0.6, vy: - (0.2 + Math.random()*0.6), hue: 330 + Math.random()*30, o: 0.08 + Math.random()*0.25 });
+}
+function tickParticles(){
+  pCtx.clearRect(0,0,PW,PH);
+  for(const p of particles){
+    p.y += p.vy;
+    if(p.y < -10) p.y = PH + 10;
+    pCtx.globalAlpha = p.o;
+    pCtx.fillStyle = `hsl(${p.hue} 80% 64%)`;
+    pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r, 0, Math.PI*2); pCtx.fill();
+  }
+  requestAnimationFrame(tickParticles);
+}
+tickParticles();
+
+/* =========================
+   Dark mode
+   ========================= */
+themeBtn.addEventListener('click', ()=>{
+  document.body.classList.toggle('dark');
+});
+
+/* =========================
+   Volume control + persistence
+   ========================= */
+const bgm = document.getElementById('bgm');
+const volumeControl = document.getElementById('volumeControl');
+
+const initialVol = localStorage.getItem('bgmVolume');
+if(initialVol !== null){
+  bgm.volume = parseFloat(initialVol);
+  volumeControl.value = initialVol;
+} else {
+  bgm.volume = 0.9;
+  volumeControl.value = bgm.volume;
+}
+volumeControl.addEventListener('input', ()=>{
+  bgm.volume = volumeControl.value;
+  // also adjust typing sound a bit
+  try{ typeSound.volume = Math.min(0.8, 0.6 * volumeControl.value + 0.2); }catch(e){}
+  localStorage.setItem('bgmVolume', volumeControl.value);
+});
+
+/* ensure UI reflects play state on load if user previously played */
+function reflectInitialPlayUI(){
+  if(!bgm.paused) updateMusicButton(true);
+  else updateMusicButton(false);
+}
+reflectInitialPlayUI();
+
+/* Keep accessibility: allow space/enter on musicBtn to toggle */
+musicBtn.addEventListener('keydown', (e)=>{ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); musicBtn.click(); } });
+
+/* End of script */
+</script>
+</body>
+</html>
